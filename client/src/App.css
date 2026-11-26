@@ -1,0 +1,397 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --accent: #2f5d8a;
+  --accent-dark: #244a6f;
+  --danger: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* ---------- כותרת עליונה ---------- */
+.page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-bottom: 20px;
+}
+
+.page-header .primary-button {
+  position: absolute;
+  inset-inline-end: 0;
+}
+
+/* ---------- שדות וכפתורים ---------- */
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 9px 18px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primary-button {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.danger-button {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.danger-button:hover:not(:disabled) {
+  background: #8f1f19;
+}
+
+/* ---------- כרטיס ראשי (סינון + טבלה) ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ticket-filters {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-input {
+  flex: 1;
+}
+
+.status-select,
+.priority-select {
+  width: 180px;
+}
+
+.panel-message {
+  padding: 10px 16px 0;
+  margin: 0;
+}
+
+/* ---------- טבלה ---------- */
+.ticket-table-container {
+  overflow-x: auto;
+}
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ticket-table th {
+  text-align: start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f9fafb;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.ticket-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.ticket-table td:first-child {
+  font-weight: 500;
+}
+
+.ticket-table td:nth-child(2) {
+  color: var(--muted);
+  max-width: 320px;
+}
+
+.ticket-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ticket-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.ticket-table select {
+  width: auto;
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+/* תגיות דחיפות */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.priority-0 {
+  background: #eceff3;
+  color: #52606d;
+}
+
+.priority-1 {
+  background: #fdf1d8;
+  color: #8a5a00;
+}
+
+.priority-2 {
+  background: #fbe4e2;
+  color: #9b1c14;
+}
+
+.delete-button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+.delete-button:hover:not(:disabled) {
+  background: #fbe4e2;
+  border-color: var(--danger);
+}
+
+/* ---------- מצבים ---------- */
+.empty-message {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+  margin: 0;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-state {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.error-message {
+  color: var(--danger);
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.error-state .error-message {
+  margin-bottom: 12px;
+}
+
+.retry-button {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.retry-button:hover:not(:disabled) {
+  background: #fbe4e2;
+}
+
+/* ---------- הודעת הצלחה ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e6b3a;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- מודל ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 51, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-bottom: 8px;
+}
+
+.modal p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.modal p.error-message {
+  color: var(--danger);
+  margin: 0 0 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+/* מודל הטופס רחב יותר */
+.ticket-form.modal {
+  max-width: 480px;
+}
+
+.ticket-form h2 {
+  margin-bottom: 18px;
+}
+
+.form-field {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .page-header .primary-button {
+    position: static;
+    width: 100%;
+  }
+
+  .ticket-filters {
+    flex-direction: column;
+  }
+
+  .status-select {
+    width: 100%;
+  }
+
+  .priority-select {
+    width: 100%;
+  }
+}

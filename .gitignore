@@ -1,0 +1,19 @@
+# React / Node
+client/node_modules/
+client/dist/
+client/build/
+client/.env*
+!.env.example
+
+# Visual Studio / C#
+**/[Bb]in/
+**/[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS / Editor
+.DS_Store
+Thumbs.db
