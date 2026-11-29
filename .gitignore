@@ -1,19 +1,20 @@
-# React / Node
-client/node_modules/
-client/dist/
-client/build/
-client/.env*
-!.env.example
-
-# Visual Studio / C#
-**/[Bb]in/
-**/[Oo]bj/
+# Visual Studio
 .vs/
+[Bb]in/
+[Oo]bj/
 *.user
 *.suo
-*.userosscache
-*.sln.docstates
 
-# OS / Editor
+# Node
+node_modules/
+dist/
+dist-ssr/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
 .DS_Store
 Thumbs.db
